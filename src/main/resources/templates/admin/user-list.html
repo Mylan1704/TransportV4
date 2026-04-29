@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des Utilisateurs - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <link rel="stylesheet" th:href="@{/css/user.css}">
+</head>
+<body class="admin-body">
+    <div class="page-wrapper">
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-users"></i>
+                    Gestion des Utilisateurs
+                </h1>
+                <a th:href="@{/admin/users/new}" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Nouvel utilisateur
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Utilisateur</th>
+                                <th>Identifiant</th>
+                                <th>Rôles</th>
+                                <th>Date d'inscription</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="user : ${users}">
+                                <td>
+                                    <div class="user-info">
+                                        <div class="user-avatar">
+                                            <img th:if="${user.profilePicture}" th:src="@{${user.profilePicture}}" alt="Avatar">
+                                            <i th:unless="${user.profilePicture}" class="fas fa-user"></i>
+                                        </div>
+                                        <div class="user-name">
+                                            <span th:text="${user.firstName + ' ' + user.lastName}"></span>
+                                            <span th:text="${user.email}"></span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td th:text="${user.username}"></td>
+                                <td>
+                                    <span th:each="role : ${user.roles}" 
+                                        class="role-pill"
+                                        th:classappend="${role == 'ROLE_ADMIN' ? 'role-admin' : 'role-lyceen'}">
+                                        <i class="fas" 
+                                        th:classappend="${role == 'ROLE_ADMIN' ? 'fa-shield-alt' : 'fa-graduation-cap'}">
+                                        </i>
+                                        <span th:text="${role == 'ROLE_ADMIN' ? 'Admin' : 'Lycéen'}"></span>
+                                    </span>
+                                </td>
+                                <td th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy')}"></td>
+                                <td class="action-buttons">
+                                    <a th:href="@{'/admin/users/edit/' + ${user.id}}" class="btn btn-icon btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a th:href="@{'/admin/users/delete/' + ${user.id}}" 
+                                    onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')"
+                                    class="btn btn-icon btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

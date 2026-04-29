@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Mon Profil</title>
+</head>
+<body>
+    <div>
+        <h2>Bienvenue, <span th:text="${user.firstName}"></span></h2>
+        <img th:src="@{${user.profilePicture}}" alt="Photo de profil" width="100"/>
+        <p>Username: <span th:text="${user.username}"></span></p>
+        <p>Nom: <span th:text="${user.lastName}"></span></p>
+        <p>Rôle: <span th:text="${user.roles}"></span></p>
+        <img th:src="'data:image/png;base64,' + ${qrCode}" alt="QR Code Profil"/>
+        <a th:href="@{/profile/edit}">Modifier mon profil</a>
+    </div>
+</body>
+</html>

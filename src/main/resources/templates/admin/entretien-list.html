@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des Entretiens - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <link rel="stylesheet" th:href="@{/css/entretien.css}">
+</head>
+<body class="admin-body">
+    <nav class="admin-nav">
+        <!-- Navigation code here -->
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-wrench"></i>
+                    Gestion des Entretiens
+                </h1>
+                <a th:href="@{/admin/entretiens/add}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Nouvel entretien
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Composant</th>
+                                <th>Bus</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="entretien : ${entretiens}">
+                                <td th:text="${entretien.description}"></td>
+                                <td class="date-cell" th:text="${#temporals.format(entretien.dateEntretien, 'dd/MM/yyyy')}"></td>
+                                <td>
+                                    <div class="composant-info">
+                                        <i class="fas fa-cog composant-icon"></i>
+                                        <span th:text="${entretien.composant.type}"></span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge" th:text="${entretien.composant.bus != null ? 'Bus ' + entretien.composant.bus.numero : 'Non assigné'}"></span>
+                                </td>
+                                <td class="action-buttons">
+                                    <a th:href="@{'/admin/entretiens/edit/' + ${entretien.id}}" class="btn btn-icon btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a th:href="@{'/admin/entretiens/delete/' + ${entretien.id}}" 
+                                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet entretien ?')"
+                                       class="btn btn-icon btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

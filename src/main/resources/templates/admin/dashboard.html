@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tableau de bord - Statistiques</title>
+</head>
+<body>
+    <h1>Statistiques du système</h1>
+    
+    <div class="stats-container">
+        <div class="stat-box">
+            <h3>Utilisateurs</h3>
+            <p class="stat-number" th:text="${users}">0</p>
+        </div>
+        
+        <div class="stat-box">
+            <h3>Bus</h3>
+            <p class="stat-number" th:text="${buses}">0</p>
+        </div>
+        
+        <div class="stat-box">
+            <h3>Lycéens</h3>
+            <p class="stat-number" th:text="${lyceens}">0</p>
+        </div>
+    </div>
+
+    <a th:href="@{/admin/home}">Retour</a>
+</body>
+</html>

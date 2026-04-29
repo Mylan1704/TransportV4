@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des Entretiens - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <link rel="stylesheet" th:href="@{/css/entretien.css}">
+</head>
+<body class="admin-body">
+    <nav class="admin-nav">
+        <!-- Navigation code here -->
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-wrench"></i>
+                    <span th:text="${entretien.id != null ? 'Modifier entretien' : 'Nouvel entretien'}"></span>
+                </h1>
+            </div>
+
+            <div class="card">
+                <form th:action="@{/admin/entretiens/save}" th:object="${entretien}" method="post" class="form-grid">
+                    <input type="hidden" th:field="*{id}" />
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <div class="input-group">
+                            <i class="fas fa-file-alt input-icon"></i>
+                            <textarea th:field="*{description}" class="form-control description-area" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date</label>
+                        <div class="input-group date-group">
+                            <i class="fas fa-calendar input-icon"></i>
+                            <input type="date" th:field="*{dateEntretien}" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Composant</label>
+                        <div class="input-group composant-select">
+                            <i class="fas fa-cog input-icon"></i>
+                            <select th:field="*{composant}" class="form-control" required>
+                                <option th:each="c : ${composants}" 
+                                        th:value="${c.id}" 
+                                        th:text="${c.type + ' (Bus: ' + (c.bus != null ? c.bus.numero : 'Non assigné') + ')'}">
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <a th:href="@{/admin/entretiens}" class="btn btn-outline">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

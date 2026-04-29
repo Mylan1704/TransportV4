@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Profil Chauffeur</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+</head>
+<body>
+    <div class="container">
+        <h2 th:text="${conducteur.nom + ' ' + conducteur.prenom}"></h2>
+        <p>Permis : <span th:text="${conducteur.permis}"></span></p>
+        <p th:if="${conducteur.bus != null}">Bus assigné : <span th:text="${conducteur.bus.numero}"></span></p>
+        <img th:src="'data:image/png;base64,' + ${qrCode}" alt="QR Code Chauffeur" width="200"/>
+    </div>
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

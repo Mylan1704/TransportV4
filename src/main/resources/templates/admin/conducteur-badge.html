@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Badge Conducteur</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <style>
+        .badge-card {
+            max-width: 350px;
+            margin: 2rem auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            padding: 2rem;
+            text-align: center;
+        }
+        .badge-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid #1976d2;
+        }
+        .badge-info {
+            margin-bottom: 1.5rem;
+        }
+        .badge-info strong { color: #1976d2; }
+    </style>
+</head>
+<body>
+    <div class="badge-card">
+        <img th:if="${conducteur.photo}" th:src="@{${conducteur.photo}}" class="badge-photo" alt="Photo conducteur"/>
+        <div class="badge-info">
+            <div><strong>Nom:</strong> <span th:text="${conducteur.nom}"></span></div>
+            <div><strong>Prénom:</strong> <span th:text="${conducteur.prenom}"></span></div>
+            <div><strong>Permis:</strong> <span th:text="${conducteur.permis}"></span></div>
+            <div th:if="${conducteur.bus != null}"><strong>Bus:</strong> <span th:text="${conducteur.bus.numero}"></span></div>
+        </div>
+        <img th:src="'data:image/png;base64,' + ${qrCode}" alt="QR Code Conducteur" width="140"/>
+    </div>
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

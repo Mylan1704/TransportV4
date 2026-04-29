@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des Conducteurs - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <link rel="stylesheet" th:href="@{/css/conducteur.css}">
+</head>
+<body class="admin-body">
+    <nav class="admin-nav">
+        <!-- Navigation code here -->
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-id-card"></i>
+                    Gestion des Conducteurs
+                </h1>
+                <a th:href="@{/admin/conducteurs/add}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Nouveau conducteur
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Permis</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="conducteur : ${conducteurs}">
+                                <td th:text="${conducteur.nom}"></td>
+                                <td th:text="${conducteur.prenom}"></td>
+                                <td>
+                                    <span class="permis-badge" th:text="${conducteur.permis}"></span>
+                                </td>
+                                <td>
+                                    <span class="conducteur-status" 
+                                          th:classappend="${conducteur.bus != null ? 'status-assigned' : 'status-available'}"
+                                          th:text="${conducteur.bus != null ? 'Bus ' + conducteur.bus.numero : 'Disponible'}">
+                                    </span>
+                                </td>
+                                <td class="action-buttons">
+                                    <a th:href="@{'/admin/conducteurs/edit/' + ${conducteur.id}}" class="btn btn-icon btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a th:href="@{'/admin/conducteurs/delete/' + ${conducteur.id}}" 
+                                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce conducteur ?')"
+                                       class="btn btn-icon btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ticket de réservation - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header"></th:block>
+    <style>
+        @media print {
+            .no-print { display: none; }
+            .ticket { border: 1px solid #ddd !important; }
+        }
+        .ticket {
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .ticket-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed #eee;
+        }
+        .ticket-info {
+            margin: 1rem 0;
+        }
+        .ticket-info p {
+            margin: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .ticket-qr {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px dashed #eee;
+        }
+        .print-btn {
+            margin-top: 2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket">
+        <div class="ticket-header">
+            <h2>Myl-Trans</h2>
+            <p>Ticket de réservation</p>
+        </div>
+        <div class="ticket-info">
+            <p><strong>Nom:</strong> <span th:text="${nomBeneficiaire != null ? nomBeneficiaire : user.lastName}"></span></p>
+            <p><strong>Prénom:</strong> <span th:text="${prenomBeneficiaire != null ? prenomBeneficiaire : user.firstName}"></span></p>
+            <p th:if="${reservePour == 'autre'}" style="font-size: 0.9em; color: #666; font-style: italic;">
+                <strong>Réservé par:</strong> <span th:text="${user.firstName + ' ' + user.lastName}"></span>
+            </p>
+            <p><strong>Bus N°:</strong> <span th:text="${reservation.bus.numero}"></span></p>
+            <p><strong>Heure d'arrivée:</strong> <span th:text="${#temporals.format(reservation.heure, 'HH:mm')}"></span></p>
+            <p><strong>Date:</strong> <span th:text="${#temporals.format(reservation.date, 'dd/MM/yyyy')}"></span></p>
+        </div>
+        <div class="ticket-qr">
+            <img th:src="'data:image/png;base64,' + ${qrCode}" alt="QR Code ticket" width="150"/>
+        </div>
+    </div>
+    <div class="print-btn no-print">
+        <button onclick="window.print()" class="btn btn-primary">
+            <i class="fas fa-print"></i> Imprimer le ticket
+        </button>
+        <a th:href="@{/lyceen/home}" class="btn btn-outline">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</body>
+</html>

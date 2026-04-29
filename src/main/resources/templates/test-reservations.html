@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Test Réservations</title>
+</head>
+<body>
+    <h1>Test des Réservations</h1>
+    <p>Nombre de réservations: <span th:text="${count}">0</span></p>
+    <div th:if="${error}">
+        <h2>Erreur:</h2>
+        <p th:text="${error}">Aucune erreur</p>
+    </div>
+    <a href="/admin/reservations">Aller aux réservations</a>
+</body>
+</html>

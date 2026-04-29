@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard Admin - Myl-Trans</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body class="admin-body">
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-bus-alt"></i>
+                <span>Myl-Trans Admin</span>
+            </div>
+            <div class="nav-profile">
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Mon Profil</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="main-content">
+            <h1 class="welcome-title">
+                <i class="fas fa-tachometer-alt"></i>
+                Tableau de bord administrateur
+            </h1>
+
+            <div class="admin-grid">
+                <a th:href="@{/admin/users}" class="admin-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Gestion des utilisateurs</h3>
+                    <p>Gérer les comptes utilisateurs</p>
+                </a>
+
+                <a th:href="@{/admin/bus}" class="admin-card">
+                    <i class="fas fa-bus"></i>
+                    <h3>Gestion des bus</h3>
+                    <p>Gérer la flotte de bus</p>
+                </a>
+
+                <a th:href="@{/admin/conducteurs}" class="admin-card">
+                    <i class="fas fa-id-card"></i>
+                    <h3>Gestion des conducteurs</h3>
+                    <p>Gérer les conducteurs</p>
+                </a>
+
+                <a th:href="@{/admin/entretiens}" class="admin-card">
+                    <i class="fas fa-wrench"></i>
+                    <h3>Gestion des entretiens</h3>
+                    <p>Suivre les entretiens</p>
+                </a>
+
+                <a th:href="@{/admin/assignations}" class="admin-card">
+                    <i class="fas fa-link"></i>
+                    <h3>Assignations</h3>
+                    <p>Gérer les assignations</p>
+                </a>
+
+                <a th:href="@{/admin/dashboard}" class="admin-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Statistiques</h3>
+                    <p>Voir les statistiques</p>
+                </a>
+            </div>
+        </div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-image">
+                        <img th:if="${user.profilePicture}" th:src="@{${user.profilePicture}}" alt="Photo de profil">
+                        <i th:unless="${user.profilePicture}" class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="profile-title">
+                        <h3 th:text="${user.firstName + ' ' + user.lastName}">Nom complet</h3>
+                        <span class="role-badge">
+                            <i class="fas fa-shield-alt"></i> Administrateur
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="profile-details">
+                    <div class="profile-info-item">
+                        <i class="fas fa-at"></i>
+                        <span th:text="${user.username}">username</span>
+                    </div>
+                    <div class="profile-info-item" th:if="${user.email != null}">
+                        <i class="fas fa-envelope"></i>
+                        <span th:text="${user.email}">email@example.com</span>
+                    </div>
+                    <div class="profile-info-item" th:if="${user.phone != null}">
+                        <i class="fas fa-phone"></i>
+                        <span th:text="${user.phone}">Téléphone</span>
+                    </div>
+                    <div class="profile-info-item" th:if="${user.createdAt != null}">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Membre depuis: <span th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy')}">01/01/2025</span></span>
+                    </div>
+                </div>
+
+                <div class="profile-qr">
+                    <div class="profile-qr-title">
+                        <i class="fas fa-qrcode"></i> QR Code d'identification
+                    </div>
+                    <img th:src="'data:image/png;base64,' + ${qrCode}" alt="QR Code Profil"/>
+                </div>
+
+                <div class="profile-actions">
+                    <a th:href="@{/profile/edit}" class="sidebar-link">
+                        <i class="fas fa-user-edit"></i> Éditer le profil
+                    </a>
+                    <a th:href="@{/profile/settings}" class="sidebar-link">
+                        <i class="fas fa-cog"></i> Paramètres
+                    </a>
+                    <a th:href="@{/logout}" class="sidebar-link logout">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="admin-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <i class="fas fa-bus-alt"></i>
+                <p>&copy; 2025 Myl-Trans. Tous droits réservés.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-info-circle"></i> À propos</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+
+        // Fermer le sidebar en cliquant en dehors
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            
+            if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

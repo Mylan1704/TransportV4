@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Réservations - Myl-Trans</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .lyceen-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .page-title i {
+            font-size: 2.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card.active {
+            border-left: 4px solid #4CAF50;
+        }
+
+        .stat-card.cancelled {
+            border-left: 4px solid #f44336;
+        }
+
+        .stat-card.total {
+            border-left: 4px solid #2196F3;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number.active { color: #4CAF50; }
+        .stat-number.cancelled { color: #f44336; }
+        .stat-number.total { color: #2196F3; }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .section-header i {
+            font-size: 1.3rem;
+            color: #667eea;
+        }
+
+        .reservations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .reservation-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reservation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .reservation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .reservation-card.cancelled {
+            opacity: 0.7;
+        }
+
+        .reservation-card.cancelled::before {
+            background: #f44336;
+        }
+
+        .bus-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .bus-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .bus-time {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .reservation-details {
+            margin: 1rem 0;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 0.8rem 0;
+            color: #555;
+        }
+
+        .detail-row i {
+            width: 20px;
+            color: #667eea;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 1rem 0;
+        }
+
+        .status-badge.confirmed {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .status-badge.cancelled {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .status-badge.pending {
+            background: rgba(255, 152, 0, 0.1);
+            color: #FF9800;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-danger {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin: 2rem 0;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ddd;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .empty-state p {
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .back-button {
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .conductor-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .reservations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .lyceen-header {
+                padding: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation pour les nouvelles réservations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reservation-card {
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body class="lyceen-body">
+    <div class="lyceen-header">
+        <h1 class="page-title">
+            <i class="fas fa-ticket-alt"></i>
+            Mes Réservations
+        </h1>
+    </div>
+
+    <div class="container">
+        <!-- Statistiques -->
+        <div class="stats-overview">
+            <div class="stat-card active">
+                <div class="stat-number active" th:text="${activeReservations.size()}">0</div>
+                <div class="stat-label">Réservations Actives</div>
+            </div>
+            <div class="stat-card cancelled">
+                <div class="stat-number cancelled" th:text="${cancelledReservations.size()}">0</div>
+                <div class="stat-label">Réservations Annulées</div>
+            </div>
+            <div class="stat-card total">
+                <div class="stat-number total" th:text="${reservations.size()}">0</div>
+                <div class="stat-label">Total Réservations</div>
+            </div>
+        </div>
+
+        <!-- Réservations Actives -->
+        <div th:if="${!activeReservations.empty}">
+            <div class="section-header">
+                <i class="fas fa-check-circle"></i>
+                <h2>Réservations Actives</h2>
+            </div>
+            
+            <div class="reservations-grid">
+                <div th:each="reservation : ${activeReservations}" class="reservation-card">
+                    <div class="bus-info">
+                        <span class="bus-number" th:text="'Bus N°' + ${reservation.bus.numero}">Bus N°1</span>
+                        <div class="bus-time">
+                            <i class="fas fa-clock"></i>
+                            <span th:text="${#temporals.format(reservation.heure, 'HH:mm')}">08:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="reservation-details">
+                        <div class="detail-row">
+                            <i class="fas fa-calendar"></i>
+                            <span th:text="${#temporals.format(reservation.date, 'dd/MM/yyyy')}">25/07/2025</span>
+                        </div>
+                        <div class="detail-row" th:if="${reservation.bus.conducteur != null}">
+                            <i class="fas fa-user"></i>
+                            <span th:text="${reservation.bus.conducteur.nom + ' ' + reservation.bus.conducteur.prenom}">Conducteur</span>
+                        </div>
+                        <div class="detail-row">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Trajet scolaire</span>
+                        </div>
+                    </div>
+                    
+                    <span class="status-badge confirmed">
+                        <i class="fas fa-check"></i>
+                        Confirmée
+                    </span>
+                    
+                    <div class="card-actions">
+                        <a th:href="@{'/lyceen/ticket/' + ${reservation.id}}" class="btn btn-primary">
+                            <i class="fas fa-eye"></i> Voir le ticket
+                        </a>
+                        <form th:action="@{'/lyceen/annuler/' + ${reservation.id}}" 
+                              method="post" 
+                              style="display: inline;"
+                              onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-times"></i> Annuler
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Réservations Annulées -->
+        <div th:if="${!cancelledReservations.empty}">
+            <div class="section-header">
+                <i class="fas fa-times-circle"></i>
+                <h2>Réservations Annulées</h2>
+            </div>
+            
+            <div class="reservations-grid">
+                <div th:each="reservation : ${cancelledReservations}" class="reservation-card cancelled">
+                    <div class="bus-info">
+                        <span class="bus-number" th:text="'Bus N°' + ${reservation.bus.numero}">Bus N°1</span>
+                        <div class="bus-time">
+                            <i class="fas fa-clock"></i>
+                            <span th:text="${#temporals.format(reservation.heure, 'HH:mm')}">08:00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="reservation-details">
+                        <div class="detail-row">
+                            <i class="fas fa-calendar"></i>
+                            <span th:text="${#temporals.format(reservation.date, 'dd/MM/yyyy')}">25/07/2025</span>
+                        </div>
+                        <div class="detail-row" th:if="${reservation.bus.conducteur != null}">
+                            <i class="fas fa-user"></i>
+                            <span th:text="${reservation.bus.conducteur.nom + ' ' + reservation.bus.conducteur.prenom}">Conducteur</span>
+                        </div>
+                    </div>
+                    
+                    <span class="status-badge cancelled">
+                        <i class="fas fa-times"></i>
+                        Annulée
+                    </span>
+                    
+                    <div class="card-actions">
+                        <a th:href="@{'/lyceen/ticket/' + ${reservation.id}}" class="btn btn-outline">
+                            <i class="fas fa-eye"></i> Voir le ticket
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- État vide -->
+        <div th:if="${reservations.empty}" class="empty-state">
+            <i class="fas fa-ticket-alt"></i>
+            <h3>Aucune réservation</h3>
+            <p>Vous n'avez aucune réservation pour le moment</p>
+            <a th:href="@{/lyceen/home}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Réserver un bus
+            </a>
+        </div>
+
+        <!-- Bouton retour -->
+        <div class="back-button">
+            <a th:href="@{/lyceen/home}" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Retour à l'accueil
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.reservation-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Confirmation d'annulation avec style
+        function confirmCancellation(event) {
+            event.preventDefault();
+            const result = confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');
+            if (result) {
+                event.target.closest('form').submit();
+            }
+        }
+    </script>
+</body>
+</html>

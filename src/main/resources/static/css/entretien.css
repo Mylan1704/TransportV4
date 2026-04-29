@@ -1,0 +1,87 @@
+/* Styles spécifiques aux entretiens */
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-scheduled {
+    background: var(--warning);
+    color: white;
+}
+
+.status-completed {
+    background: var(--success);
+    color: white;
+}
+
+.date-cell {
+    font-family: monospace;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.composant-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.composant-icon {
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+/* Formulaire d'entretien */
+.date-group {
+    position: relative;
+}
+
+.date-group .form-control {
+    padding-left: 2.8rem;
+}
+
+.description-area {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.composant-select {
+    background-color: white;
+    position: relative;
+}
+
+.composant-select select {
+    padding-left: 2.8rem;
+    appearance: none;
+    cursor: pointer;
+}
+
+.composant-select::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--grey);
+    pointer-events: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .status-badge {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.9rem;
+    }
+    
+    .composant-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+}

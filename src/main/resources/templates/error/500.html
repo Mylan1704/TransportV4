@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Erreur 500 - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header"></th:block>
+</head>
+<body>
+    <div style="padding: 2rem; text-align: center;">
+        <h1>Erreur 500 - Erreur Interne du Serveur</h1>
+        <div th:if="${error}">
+            <h3>Détails de l'erreur:</h3>
+            <p th:text="${error}" style="color: red; font-family: monospace; background: #f8f8f8; padding: 10px; border-radius: 5px;">Erreur inconnue</p>
+        </div>
+        <div th:if="${stackTrace}">
+            <h3>Stack Trace:</h3>
+            <pre th:text="${stackTrace}" style="color: #666; font-size: 12px; background: #f0f0f0; padding: 10px; border-radius: 5px; max-height: 300px; overflow-y: auto;">Stack trace</pre>
+        </div>
+        <div th:if="${message}">
+            <h3>Message additionnel:</h3>
+            <p th:text="${message}" style="color: green;">Message</p>
+        </div>
+        <div style="margin-top: 2rem;">
+            <a href="/admin/dashboard" class="btn btn-primary">Retour au Dashboard</a>
+            <a href="/admin/reservations/test" class="btn btn-secondary">Test Réservations</a>
+        </div>
+    </div>
+    
+    <style>
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+    </style>
+</body>
+</html>

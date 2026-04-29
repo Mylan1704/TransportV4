@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Détail de la Réservation - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header"></th:block>
+</head>
+<body class="admin-body">
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>Menu Principal</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="/admin/dashboard" class="nav-link">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de bord</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="/admin/reservations" class="nav-link">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin/bus" class="nav-link">
+                            <i class="fas fa-bus"></i>
+                            <span>Gestion des bus</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin/conducteurs" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Conducteurs</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin/users" class="nav-link">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Utilisateurs</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin/entretiens" class="nav-link">
+                            <i class="fas fa-tools"></i>
+                            <span>Entretien</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-ticket-alt"></i>
+                    Détail de la Réservation #<span th:text="${reservation.id}">1</span>
+                </h1>
+                <div class="actions">
+                    <a th:href="@{/admin/reservations}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                </div>
+            </div>
+
+            <div class="detail-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Informations de la Réservation</h3>
+                        <div class="status-badge" th:classappend="${reservation.status.name().toLowerCase()}">
+                            <span th:text="${reservation.status}">CONFIRMED</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label>ID Réservation</label>
+                                <span th:text="${reservation.id}">1</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Date</label>
+                                <span th:text="${#temporals.format(reservation.date, 'dd/MM/yyyy')}">25/07/2025</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Statut</label>
+                                <span th:text="${reservation.status}">CONFIRMED</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Utilisateur</label>
+                                <span th:text="${reservation.user.firstName + ' ' + reservation.user.lastName}">John Doe</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Email</label>
+                                <span th:text="${reservation.user.email}">john@example.com</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Bus</label>
+                                <span th:text="'Bus N°' + ${reservation.bus.numero}">Bus N°1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions-panel">
+                    <h4>Actions</h4>
+                    <div class="action-buttons">
+                        <form th:if="${reservation.status.name() == 'PENDING'}" 
+                              th:action="@{/admin/reservations/{id}/confirm(id=${reservation.id})}" 
+                              method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-check"></i> Confirmer
+                            </button>
+                        </form>
+                        
+                        <form th:if="${reservation.status.name() != 'CANCELLED'}" 
+                              th:action="@{/admin/reservations/{id}/cancel(id=${reservation.id})}" 
+                              method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" 
+                                    onclick="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?')">
+                                <i class="fas fa-times"></i> Annuler
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .detail-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-item label {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .detail-item span {
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .actions-panel {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</body>
+</html>

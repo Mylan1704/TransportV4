@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:fragment="header">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/connex.css}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-bus-alt"></i>
+                    <span>Myl-Trans</span>
+                </div>
+                <div class="profile-trigger">
+                    <a th:href="@{/profile/edit}" class="profile-button">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Éditer mon profil</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+        <script th:inline="javascript">
+            let timeout;
+            const timeoutDuration = 15 * 60 * 1000; // 15 minutes
+
+            function resetTimer() {
+                clearTimeout(timeout);
+                timeout = setTimeout(logout, timeoutDuration);
+            }
+
+            function logout() {
+                window.location.href = '/logout';
+            }
+
+            // Réinitialiser le timer sur les actions utilisateur
+            document.addEventListener('mousemove', resetTimer);
+            document.addEventListener('keypress', resetTimer);
+            document.addEventListener('click', resetTimer);
+            document.addEventListener('scroll', resetTimer);
+
+            // Démarrer le timer
+            resetTimer();
+        </script>
+    </th:block>
+
+    <th:block th:fragment="header-back">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/connex.css}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-bus-alt"></i>
+                    <span>Myl-Trans</span>
+                </div>
+                <div class="profile-trigger">
+                    <a th:href="@{/admin/home}" class="profile-button back-button">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Retour à l'accueil</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </th:block>
+
+    <th:block th:fragment="footer">
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Myl-Trans</h4>
+                    <p>Mylle Solutions pour le transport de vos enfants</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: contact@Myl-Trans.fr</p>
+                    <p>Tél: 038 29 945 81</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens utiles</h4>
+                    <a href="#">Mentions légales</a>
+                    <a href="#">Politique de confidentialité</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Myl-Trans. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </th:block>
+</head>
+</html>

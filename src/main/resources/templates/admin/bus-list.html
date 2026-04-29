@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des Bus - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <link rel="stylesheet" th:href="@{/css/bus.css}">
+</head>
+<body class="admin-body">
+    <nav class="admin-nav">
+        <!-- Navigation code here -->
+    </nav>
+    <div class="page-wrapper">
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-bus"></i>
+                    Gestion des Bus
+                </h1>
+                <a th:href="@{/admin/bus/add}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Nouveau bus
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Numéro</th>
+                                <th>Marque</th>
+                                <th>Modèle</th>
+                                <th>Capacité</th>
+                                <th>Heure</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="bus : ${buses}">
+                                <td th:text="${bus.numero}"></td>
+                                <td th:text="${bus.marque}"></td>
+                                <td th:text="${bus.modele}"></td>
+                                <td>
+                                    <span class="capacity-badge" th:text="${bus.capacite + ' places'}"></span>
+                                </td>
+                                <td th:text="${bus.heureArrivee != null ? #temporals.format(bus.heureArrivee, 'HH:mm') : '--:--'}"></td>
+                                <td class="action-buttons">
+                                    <a th:href="@{'/admin/bus/edit/' + ${bus.id}}" class="btn btn-icon btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a th:href="@{'/admin/bus/delete/' + ${bus.id}}" 
+                                       onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce bus ?')"
+                                       class="btn btn-icon btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

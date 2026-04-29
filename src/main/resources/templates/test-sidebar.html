@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Test Sidebar - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header"></th:block>
+</head>
+<body>
+    <div style="padding: 2rem; margin-top: 2rem;">
+        <h1>Test de la Sidebar de Profil</h1>
+        <p>Cette page sert à tester la nouvelle sidebar de profil utilisateur.</p>
+        <p>Cliquez sur le bouton de profil en haut à droite pour voir la sidebar s'ouvrir.</p>
+        
+        <div style="margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 8px;">
+            <h3>Instructions de test :</h3>
+            <ol>
+                <li>Cliquez sur le bouton de profil avec votre nom en haut à droite</li>
+                <li>La sidebar doit s'ouvrir depuis la droite avec vos informations</li>
+                <li>Vérifiez que votre photo de profil s'affiche (ou l'icône par défaut)</li>
+                <li>Vérifiez que le QR code se charge automatiquement</li>
+                <li>Testez les boutons "Modifier le profil", "Paramètres" et "Déconnexion"</li>
+                <li>Fermez la sidebar en cliquant sur le bouton X ou en cliquant en dehors</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

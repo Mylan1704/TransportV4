@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des Assignations - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <link rel="stylesheet" th:href="@{/css/assignation.css}">
+</head>
+<body class="admin-body">
+    <div class="page-wrapper">
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-link"></i>
+                    Gestion des Assignations
+                </h1>
+            </div>
+
+            <div class="card">
+                <div class="assignation-grid">
+                    <div th:each="bus : ${buses}" class="assignation-card">
+                        <div class="bus-info">
+                            <div class="bus-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div class="bus-details">
+                                <h3 th:text="'Bus N°' + ${bus.numero}"></h3>
+                                <div class="conducteur-status" 
+                                     th:classappend="${bus.conducteur != null ? 'status-assigned' : 'status-empty'}">
+                                    <i th:class="${bus.conducteur != null ? 'fas fa-user-check' : 'fas fa-user-times'}"></i>
+                                    <span th:text="${bus.conducteur != null ? bus.conducteur.nom + ' ' + bus.conducteur.prenom : 'Non assigné'}"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="assignation-select">
+                            <form th:action="@{'/admin/assignations/' + ${bus.id}}" method="post">
+                                <select name="conducteurId" class="custom-select">
+                                    <option value="">Aucun conducteur</option>
+                                    <option th:each="conducteur : ${conducteurs}"
+                                            th:value="${conducteur.id}"
+                                            th:text="${conducteur.nom + ' ' + conducteur.prenom}"
+                                            th:selected="${bus.conducteur != null && bus.conducteur.id == conducteur.id}">
+                                    </option>
+                                </select>
+                                <button type="submit" class="btn btn-primary" style="margin-top: 0.75rem; width: 100%;">
+                                    Enregistrer
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>

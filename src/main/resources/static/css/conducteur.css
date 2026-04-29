@@ -1,0 +1,79 @@
+/* Styles spécifiques aux conducteurs */
+.conducteur-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.status-assigned {
+    background: var(--success);
+    color: white;
+}
+
+.status-available {
+    background: var(--warning);
+    color: white;
+}
+
+.permis-badge {
+    background: var(--primary);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.conducteur-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.conducteur-info {
+    flex: 1;
+}
+
+.conducteur-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.conducteur-details {
+    color: var(--grey);
+    font-size: 0.9rem;
+}
+
+/* Form specific styles */
+.form-section {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.form-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-title i {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .conducteur-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+}

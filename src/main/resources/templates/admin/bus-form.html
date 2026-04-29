@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestion des Bus - Myl-Trans</title>
+    <th:block th:replace="fragments/layout :: header-back"></th:block>
+    <link rel="stylesheet" th:href="@{/css/bus.css}">
+</head>
+<body class="admin-body">
+    <nav class="admin-nav">
+        <!-- Navigation code here -->
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="main-content">
+            <div class="content-header">
+                <h1 class="welcome-title">
+                    <i class="fas fa-bus"></i>
+                    <span th:text="${bus.id != null ? 'Modifier le bus' : 'Nouveau bus'}"></span>
+                </h1>
+            </div>
+
+            <div class="form-section">
+                <form th:action="@{/admin/bus/save}" th:object="${bus}" method="post" class="form-grid">
+                    <input type="hidden" th:field="*{id}" />
+                    
+                    <div class="form-group">
+                        <label>Numéro</label>
+                        <div class="input-group">
+                            <i class="fas fa-hashtag input-icon"></i>
+                            <input type="text" th:field="*{numero}" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Marque</label>
+                        <div class="input-group">
+                            <i class="fas fa-trademark input-icon"></i>
+                            <input type="text" th:field="*{marque}" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Modèle</label>
+                        <div class="input-group">
+                            <i class="fas fa-info-circle input-icon"></i>
+                            <input type="text" th:field="*{modele}" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Capacité</label>
+                        <div class="input-group">
+                            <i class="fas fa-users input-icon"></i>
+                            <input type="number" th:field="*{capacite}" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Heure d'arrivée</label>
+                        <div class="input-group">
+                            <i class="fas fa-clock input-icon"></i>
+                            <input type="time" th:field="*{heureArrivee}" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Enregistrer
+                        </button>
+                        <a th:href="@{/admin/bus}" class="btn btn-outline">
+                            <i class="fas fa-times"></i> Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <th:block th:replace="fragments/layout :: footer"></th:block>
+</body>
+</html>
